@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>YTS Movies</title>
+</head>
+
+<body class="font-sans bg-[#1D1D1D]">
+    <!-- navbar -->
+    <div class="relative">
+
+        <input type="checkbox" id="menu-toggle" class="peer hidden" />
+
+        <!-- Main Navbar -->
+        <nav class="bg-[#1D1D1D] min-h-14 flex items-center justify-between px-4 md:px-6 relative z-40">
+            <!-- Left Section: Logo & Tagline -->
+            <div class="flex items-center gap-6">
+                <div class="logo">
+                    <img src="images/logo-YTS-lt copy.svg" alt="YTS Logo" class="h-6 w-auto">
+                </div>
+                <p class="text-gray-400 text-xs font-semibold hidden lg:block">
+                    HD movies at the smallest file size.
+                </p>
+            </div>
+
+            <!-- Search Bar  -->
+            <div
+                class="search flex items-center gap-2 bg-[#2F2F2F] border border-transparent hover:border-[#6AC045] focus-within:border-[#6AC045] rounded-full px-4 py-1.5 transition-all duration-300 w-44 sm:w-64">
+                <i class="fa-solid fa-magnifying-glass text-gray-400 text-sm"></i>
+                <input type="search" placeholder="Quick Search"
+                    class="bg-transparent text-white text-sm outline-none w-full placeholder-gray-500">
+            </div>
+
+            <!-- Desktop Navigation Links (Hidden on Mobile/Tablet) -->
+            <div class="hidden md:flex items-center gap-5 text-sm font-medium text-gray-300">
+                <a href="#" class="hover:text-white transition-colors">Home</a>
+                <a href="#" class="hover:text-white transition-colors text-[#6AC045]">4K</a>
+                <a href="#" class="hover:text-white transition-colors">Trending</a>
+                <a href="#" class="hover:text-white transition-colors">Browse Movies</a>
+
+                <div class="flex items-center gap-3">
+                    <a href="#" class="hover:text-white transition-colors">Login</a>
+                    <span class="text-gray-600 mx-1">|</span>
+                    <a href="#" class="hover:text-white transition-colors">Register</a>
+                </div>
+            </div>
+
+            <!-- Mobile Hamburger Icon-->
+            <label for="menu-toggle"
+                class="flex md:hidden flex-col justify-between w-6 h-4 cursor-pointer text-white z-50">
+                <span class="w-full h-0.5 bg-gray-300 rounded transition-all duration-300"></span>
+                <span class="w-full h-0.5 bg-gray-300 rounded transition-all duration-300"></span>
+                <span class="w-full h-0.5 bg-gray-300 rounded transition-all duration-300"></span>
+            </label>
+        </nav>
+
+
+        <label for="menu-toggle"
+            class="fixed inset-0 bg-black/60 z-30 hidden opacity-0 transition-opacity duration-300 peer-checked:block peer-checked:opacity-100"></label>
+
+        <!-- Side Menu Drawer -->
+        <div id="side-menu"
+            class="fixed top-0 right-0 h-full w-64 bg-[#1A1A1A] border-l border-zinc-800 z-50 transform translate-x-full peer-checked:translate-x-0 transition-transform duration-300 ease-in-out md:hidden flex flex-col p-6">
+
+            <label for="menu-toggle" class="self-end text-gray-400 hover:text-white text-2xl mb-8 cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+
+            <!-- Sidebar Links -->
+            <div class="flex flex-col gap-6 text-base font-medium text-gray-300">
+                <a href="#" class="hover:text-white transition-colors py-1 border-b border-zinc-800">Home</a>
+                <a href="#"
+                    class="hover:text-white transition-colors text-[#6AC045] py-1 border-b border-zinc-800">4K</a>
+                <a href="#" class="hover:text-white transition-colors py-1 border-b border-zinc-800">Trending</a>
+                <a href="#" class="hover:text-white transition-colors py-1 border-b border-zinc-800">Browse Movies</a>
+
+                <div class="flex flex-col gap-4 mt-6">
+                    <a href="#"
+                        class="text-center py-2 rounded-full border border-zinc-700 hover:bg-zinc-800 text-white transition-colors">Login</a>
+                    <a href="#"
+                        class="text-center py-2 rounded-full bg-[#6AC045] hover:bg-[#59a339] text-black font-semibold transition-colors">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- search on yts/filters -->
+    <section>
+        <div class="bg-black flex flex-col justify-center items-center py-6 md:h-48">
+            <div class="flex flex-col w-full px-4 sm:px-0 sm:w-auto items-center">
+                <p class="text-gray-400 text-lg sm:text-2xl font-semibold text-center">Search Term on YTS:</p>
+                <div class="flex flex-col sm:flex-row w-full sm:w-auto gap-2 sm:gap-0 mt-2">
+                    <input type="search" placeholder="  Enter movie name"
+                        id="searchInput" class="text-gray-400 bg-[#1D1D1D] text-sm font-semibold border border-transparent hover:border-[#6AC045] focus-within:border-[#6AC045] rounded-2xl h-10 w-full sm:w-100">z
+                    <button
+                        id="searchButton" class="text-center py-2 rounded-2xl bg-[#6AC045] hover:bg-[#59a339] text-white w-full sm:w-30 font-semibold transition-colors">Search</button>
+                </div>
+            </div>
+
+
+            <div class="p-6 w-full">
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 max-w-6xl mx-auto">
+                    <!-- 1. Quality Filter -->
+                    <div class="flex flex-col gap-1.5 w-full min-w-0">
+                        <label for="filter-quality" class="text-[#888] text-xs font-bold">Quality:</label>
+                        <select id="filter-quality"
+                            class="bg-[#282828] text-[#ccc] border border-zinc-800 rounded px-2.5 py-1.5 text-sm outline-none cursor-pointer w-full">
+                            <option value="all">All</option>
+                            <option value="480p">480p</option>
+                            <option value="720p">720p</option>
+                            <option value="1080p">1080p</option>
+                            <option value="2160p">2160p</option>
+                            <option value="3d">3D</option>
+                        </select>
+                    </div>
+
+                    <!-- 2. Genre Filter -->
+                    <div class="flex flex-col gap-1.5 w-full min-w-0">
+                        <label for="filter-genre" class="text-[#888] text-xs font-bold">Genre:</label>
+                        <select id="filter-genre"
+                            class="bg-[#282828] text-[#ccc] border border-zinc-800 rounded px-2.5 py-1.5 text-sm outline-none cursor-pointer w-full">
+                            <option value="all">All</option>
+                            <option value="action">Action</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="drama">Drama</option>
+                            <option value="horror">Horror</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                        </select>
+                    </div>
+
+                    <!-- 3. Rating Filter -->
+                    <div class="flex flex-col gap-1.5 w-full min-w-0">
+                        <label for="filter-rating" class="text-[#888] text-xs font-bold">Rating:</label>
+                        <select id="filter-rating"
+                            class="bg-[#282828] text-[#ccc] border border-zinc-800 rounded px-2.5 py-1.5 text-sm outline-none cursor-pointer w-full">
+                            <option value="all">All</option>
+                            <option value="9">9+</option>
+                            <option value="8">8+</option>
+                            <option value="7">7+</option>
+                            <option value="6">6+</option>
+                        </select>
+                    </div>
+
+                    <!-- 4. Year Filter -->
+                    <div class="flex flex-col gap-1.5 w-full min-w-0">
+                        <label for="filter-year" class="text-[#888] text-xs font-bold">Year:</label>
+                        <select id="filter-year"
+                            class="bg-[#282828] text-[#ccc] border border-zinc-800 rounded px-2.5 py-1.5 text-sm outline-none cursor-pointer w-full">
+                            <option value="all">All</option>
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                        </select>
+                    </div>
+
+                    <!-- 5. Language Filter -->
+                    <div class="flex flex-col gap-1.5 w-full min-w-0">
+                        <label for="filter-language" class="text-[#888] text-xs font-bold">Language:</label>
+                        <select id="filter-language"
+                            class="bg-[#282828] text-[#ccc] border border-zinc-800 rounded px-2.5 py-1.5 text-sm outline-none cursor-pointer w-full">
+                            <option value="all">All</option>
+                            <option value="en">English</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                        </select>
+                    </div>
+                    <!-- 6-  limit filter -->
+                     <div class="flex flex-col gap-1.5 w-full min-w-0">
+                        <label for="filter-limit" class="text-[#888] text-xs font-bold">Limit:</label>
+                        <select id="filter-limit"
+                            class="bg-[#282828] text-[#ccc] border border-zinc-800 rounded px-2.5 py-1.5 text-sm outline-none cursor-pointer w-full">
+                            <option value="all">All</option>
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="30">30</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- pagination -->
+    <section>
+        <div class="flex flex-col justify-center items-center">
+            <div>
+                <p class="text-[#6AC045] text-2xl">YTS YIFY Movies</p>
+            </div>
+            <div>
+                <div class="pagination flex p-6 justify-center">
+
+                    <nav
+                        class="inline-flex rounded-lg border border-zinc-800 bg-[#1D1D1D] overflow-hidden shadow-md divide-x divide-zinc-800">
+
+                        <!-- Left Arrow Button -->
+                        <a href="#"
+                            class="flex items-center justify-center px-4 py-2.5 text-gray-400 hover:bg-[#282828] hover:text-white transition-colors">
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
+                                <path fill-rule="evenodd"
+                                    d="M12.79 5.22a.75.75 0 010 1.06L9.06 10l3.73 3.72a.75.75 0 11-1.06 1.06l-4.25-4.25a.75.75 0 010-1.06l4.25-4.25a.75.75 0 011.06 0z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+
+                        <a href="#"
+                            class="flex items-center justify-center px-4 py-2.5 text-sm font-bold bg-[#6AC045] text-black">
+                            1
+                        </a>
+
+                        <!-- Page Numbers -->
+                        <a href="#"
+                            class="flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#282828] transition-colors">2</a>
+                        <a href="#"
+                            class="flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#282828] transition-colors">3</a>
+
+
+                        <span
+                            class="flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-gray-500 bg-[#1D1D1D]">...</span>
+
+                        <a href="#"
+                            class="flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#282828] transition-colors">8</a>
+                        <a href="#"
+                            class="flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#282828] transition-colors">9</a>
+                        <a href="#"
+                            class="flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#282828] transition-colors">10</a>
+
+                        <!-- Right Arrow Button -->
+                        <a href="#"
+                            class="flex items-center justify-center px-4 py-2.5 text-gray-400 hover:bg-[#282828] hover:text-white transition-colors">
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
+                                <path fill-rule="evenodd"
+                                    d="M7.21 14.78a.75.75 0 010-1.06L10.94 10 7.21 6.28a.75.75 0 011.06-1.06l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.75.75 0 01-1.06 0z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+
+                    </nav>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- movie divs -->
+
+    <section class="px-4 sm:px-6">
+        <div id="movie_grid"
+            class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 max-w-7xl mx-auto justify-items-center">
+            <!-- movie 1 -->
+
+        </div>
+
+    </section>
+
+
+
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

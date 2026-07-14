@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+#menu-toggle:checked ~ #side-menu {
+    transform: translateX(0);
+}
