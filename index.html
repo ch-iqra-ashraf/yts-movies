@@ -90,6 +90,13 @@
             </div>
         </div>
     </div>
+    <div id="loader-container"  class="hidden fixed inset-0 bg-[#1D1D1D] flex items-center justify-center z-50">
+
+        <!-- Spinning loader circle -->
+        <div class="w-12 h-12 border-4 border-gray-200 border-t-blue-500 rounded-full animate-spin"></div>
+
+    </div>
+
 
     <!-- search on yts/filters -->
     <section>
@@ -97,10 +104,10 @@
             <div class="flex flex-col w-full px-4 sm:px-0 sm:w-auto items-center">
                 <p class="text-gray-400 text-lg sm:text-2xl font-semibold text-center">Search Term on YTS:</p>
                 <div class="flex flex-col sm:flex-row w-full sm:w-auto gap-2 sm:gap-0 mt-2">
-                    <input type="search" placeholder="  Enter movie name"
-                        id="searchInput" class="text-gray-400 bg-[#1D1D1D] text-sm font-semibold border border-transparent hover:border-[#6AC045] focus-within:border-[#6AC045] rounded-2xl h-10 w-full sm:w-100">z
-                    <button
-                        id="searchButton" class="text-center py-2 rounded-2xl bg-[#6AC045] hover:bg-[#59a339] text-white w-full sm:w-30 font-semibold transition-colors">Search</button>
+                    <input type="search" placeholder="  Enter movie name" id="searchInput"
+                        class="text-gray-400 bg-[#1D1D1D] text-sm font-semibold border border-transparent hover:border-[#6AC045] focus-within:border-[#6AC045] rounded-2xl h-10 w-full sm:w-100">z
+                    <button id="searchButton"
+                        class="text-center py-2 rounded-2xl bg-[#6AC045] hover:bg-[#59a339] text-white w-full sm:w-30 font-semibold transition-colors">Search</button>
                 </div>
             </div>
 
@@ -174,7 +181,7 @@
                         </select>
                     </div>
                     <!-- 6-  limit filter -->
-                     <div class="flex flex-col gap-1.5 w-full min-w-0">
+                    <div class="flex flex-col gap-1.5 w-full min-w-0">
                         <label for="filter-limit" class="text-[#888] text-xs font-bold">Limit:</label>
                         <select id="filter-limit"
                             class="bg-[#282828] text-[#ccc] border border-zinc-800 rounded px-2.5 py-1.5 text-sm outline-none cursor-pointer w-full">
@@ -197,56 +204,51 @@
                 <p class="text-[#6AC045] text-2xl">YTS YIFY Movies</p>
             </div>
             <div>
-                <div class="pagination flex p-6 justify-center">
-
+                <div id="pagination" class="flex p-6 justify-center bg-[#141414]">
                     <nav
-                        class="inline-flex rounded-lg border border-zinc-800 bg-[#1D1D1D] overflow-hidden shadow-md divide-x divide-zinc-800">
+                        class="inline-flex rounded-lg border border-zinc-800 bg-[#1D1D1D] overflow-hidden shadow-md divide-x divide-zinc-800/40">
 
-                        <!-- Left Arrow Button -->
-                        <a href="#"
-                            class="flex items-center justify-center px-4 py-2.5 text-gray-400 hover:bg-[#282828] hover:text-white transition-colors">
+                        Left Arrow Button
+                        <button type="button"
+                            class="flex items-center justify-center px-5 py-3 text-zinc-400 hover:bg-[#282828] hover:text-white transition-colors focus:outline-none">
                             <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
                                 <path fill-rule="evenodd"
                                     d="M12.79 5.22a.75.75 0 010 1.06L9.06 10l3.73 3.72a.75.75 0 11-1.06 1.06l-4.25-4.25a.75.75 0 010-1.06l4.25-4.25a.75.75 0 011.06 0z"
                                     clip-rule="evenodd" />
                             </svg>
-                        </a>
+                        </button>
 
-                        <a href="#"
-                            class="flex items-center justify-center px-4 py-2.5 text-sm font-bold bg-[#6AC045] text-black">
+                        <!-- Active Page Button (Page 1) -->
+                        <button type="button"
+                            class="flex items-center justify-center px-5 py-3 text-base font-bold bg-[#6AC045] text-black focus:outline-none">
                             1
-                        </a>
+                        </button>
 
                         <!-- Page Numbers -->
-                        <a href="#"
-                            class="flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#282828] transition-colors">2</a>
-                        <a href="#"
-                            class="flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#282828] transition-colors">3</a>
-
-
-                        <span
-                            class="flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-gray-500 bg-[#1D1D1D]">...</span>
-
-                        <a href="#"
-                            class="flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#282828] transition-colors">8</a>
-                        <a href="#"
-                            class="flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#282828] transition-colors">9</a>
-                        <a href="#"
-                            class="flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#282828] transition-colors">10</a>
+                        <button type="button"
+                            class="flex items-center justify-center px-5 py-3 text-sm font-semibold text-white hover:bg-[#282828] transition-colors focus:outline-none">2</button>
+                        <button type="button"
+                            class="flex items-center justify-center px-5 py-3 text-sm font-semibold text-white hover:bg-[#282828] transition-colors focus:outline-none">3</button>
+                        <button type="button"
+                            class="flex items-center justify-center px-5 py-3 text-sm font-semibold text-white hover:bg-[#282828] transition-colors focus:outline-none">4</button>
+                        <button type="button"
+                            class="flex items-center justify-center px-5 py-3 text-sm font-semibold text-white hover:bg-[#282828] transition-colors focus:outline-none">5</button>
+                        <button type="button"
+                            class="flex items-center justify-center px-5 py-3 text-sm font-semibold text-white hover:bg-[#282828] transition-colors focus:outline-none">6</button>
+                        <button type="button"
+                            class="flex items-center justify-center px-5 py-3 text-sm font-semibold text-white hover:bg-[#282828] transition-colors focus:outline-none">...</button>
 
                         <!-- Right Arrow Button -->
-                        <a href="#"
-                            class="flex items-center justify-center px-4 py-2.5 text-gray-400 hover:bg-[#282828] hover:text-white transition-colors">
+                        <button type="button"
+                            class="flex items-center justify-center px-5 py-3 text-zinc-400 hover:bg-[#282828] hover:text-white transition-colors focus:outline-none">
                             <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
                                 <path fill-rule="evenodd"
                                     d="M7.21 14.78a.75.75 0 010-1.06L10.94 10 7.21 6.28a.75.75 0 011.06-1.06l4.25 4.25a.75.75 0 010 1.06l-4.25 4.25a.75.75 0 01-1.06 0z"
                                     clip-rule="evenodd" />
                             </svg>
-                        </a>
-
+                        </button>
                     </nav>
                 </div>
-
             </div>
         </div>
     </section>
