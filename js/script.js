@@ -11,7 +11,7 @@ const loader = document.getElementById('loader-container');
 
 
 const BASE_URL = "https://movies-api.accel.li/api/v2/";
-console.log(BASE_URL);
+// console.log(BASE_URL);
 
 function showLoader() {
     loader.classList.remove('hidden');
@@ -42,7 +42,6 @@ const fetchMovies = async () => {
     const finalURL = `${BASE_URL}list_movies.json?${queryPara}`;
     let response = await fetch(finalURL);
     let data = await response.json();
-    // console.log(data.data.movies);
     return {
         movies: data.data.movies,
         movieCount: data.data.movie_count

@@ -1,11 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=s, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Movie Details </title>
 </head>
-<body>
+
+<body class="font-sans bg-[#1D1D1D]">
+    <!-- navbar -->
+    <div class="relative">
+
+        <input type="checkbox" id="menu-toggle" class="peer hidden" />
+
+        <!-- Main Navbar -->
+        <nav class="bg-[#1D1D1D] min-h-14 flex items-center justify-between px-4 md:px-6 relative z-40">
+            <!-- Left Section: Logo & Tagline -->
+            <div class="flex items-center gap-6">
+                <div class="logo">
+                    <img src="images/logo-YTS-lt copy.svg" alt="YTS Logo" class="h-6 w-auto">
+                </div>
+                <p class="text-gray-400 text-xs font-semibold hidden lg:block">
+                    HD movies at the smallest file size.
+                </p>
+            </div>
+
+            <!-- Search Bar  -->
+            <div
+                class="search flex items-center gap-2 bg-[#2F2F2F] border border-transparent hover:border-[#6AC045] focus-within:border-[#6AC045] rounded-full px-4 py-1.5 transition-all duration-300 w-44 sm:w-64">
+                <i class="fa-solid fa-magnifying-glass text-gray-400 text-sm"></i>
+                <input type="search" placeholder="Quick Search"
+                    class="bg-transparent text-white text-sm outline-none w-full placeholder-gray-500">
+            </div>
+
+            <!-- Desktop Navigation Links (Hidden on Mobile/Tablet) -->
+            <div class="hidden md:flex items-center gap-5 text-sm font-medium text-gray-300">
+                <a href="#" class="hover:text-white transition-colors">Home</a>
+                <a href="#" class="hover:text-white transition-colors text-[#6AC045]">4K</a>
+                <a href="#" class="hover:text-white transition-colors">Trending</a>
+                <a href="#" class="hover:text-white transition-colors">Browse Movies</a>
+
+                <div class="flex items-center gap-3">
+                    <a href="#" class="hover:text-white transition-colors">Login</a>
+                    <span class="text-gray-600 mx-1">|</span>
+                    <a href="#" class="hover:text-white transition-colors">Register</a>
+                </div>
+            </div>
+
+            <!-- Mobile Hamburger Icon-->
+            <label for="menu-toggle"
+                class="flex md:hidden flex-col justify-between w-6 h-4 cursor-pointer text-white z-50">
+                <span class="w-full h-0.5 bg-gray-300 rounded transition-all duration-300"></span>
+                <span class="w-full h-0.5 bg-gray-300 rounded transition-all duration-300"></span>
+                <span class="w-full h-0.5 bg-gray-300 rounded transition-all duration-300"></span>
+            </label>
+        </nav>
+
+
+        <label for="menu-toggle"
+            class="fixed inset-0 bg-black/60 z-30 hidden opacity-0 transition-opacity duration-300 peer-checked:block peer-checked:opacity-100"></label>
+
+        <!-- Side Menu Drawer -->
+        <div id="side-menu"
+            class="fixed top-0 right-0 h-full w-64 bg-[#1A1A1A] border-l border-zinc-800 z-50 transform translate-x-full peer-checked:translate-x-0 transition-transform duration-300 ease-in-out md:hidden flex flex-col p-6">
+
+            <label for="menu-toggle" class="self-end text-gray-400 hover:text-white text-2xl mb-8 cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+
+            <!-- Sidebar Links -->
+            <div class="flex flex-col gap-6 text-base font-medium text-gray-300">
+                <a href="#" class="hover:text-white transition-colors py-1 border-b border-zinc-800">Home</a>
+                <a href="#"
+                    class="hover:text-white transition-colors text-[#6AC045] py-1 border-b border-zinc-800">4K</a>
+                <a href="#" class="hover:text-white transition-colors py-1 border-b border-zinc-800">Trending</a>
+                <a href="#" class="hover:text-white transition-colors py-1 border-b border-zinc-800">Browse Movies</a>
+
+                <div class="flex flex-col gap-4 mt-6">
+                    <a href="#"
+                        class="text-center py-2 rounded-full border border-zinc-700 hover:bg-zinc-800 text-white transition-colors">Login</a>
+                    <a href="#"
+                        class="text-center py-2 rounded-full bg-[#6AC045] hover:bg-[#59a339] text-black font-semibold transition-colors">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Movie details -->
+
+    <div id="movie_details"
+        class="bg-[#1d1d1d] text-gray-300 p-6 rounded-lg max-w-5xl mx-auto font-sans flex flex-col md:flex-row gap-8 selection:bg-[#59a339]">
+
+        <!-- Left Column: Poster & Download Button -->
+        <div class="flex flex-col gap-3 w-full md:w-64 shrink-0">
+            <div class="border-4 border-white rounded overflow-hidden shadow-2xl aspect-[2/3]">
+                <img src="" id="movie_poster" alt="id" class="w-full h-full object-cover">
+            </div>
+            <button
+                class="w-full bg-[#59a339] hover:bg-[#48822e] text-white font-medium py-2 px-4 rounded flex items-center justify-center gap-2 transition duration-200 shadow">
+                <!-- Download Icon SVG -->
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://w3.org">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                Download
+            </button>
+        </div>
+
+        <!-- Middle Column: Movie Details -->
+        <div class="flex-1 flex flex-col gap-4">
+            <div>
+                <h1 id="movie_title" class="text-white text-3xl font-bold tracking-tight mb-2"></h1>
+                <p id="movie_year" class="text-lg font-semibold text-white">1989</p>
+                <p id="movie_category" class="text-sm text-gray-400 font-medium">Drama</p>
+            </div>
+
+            <!-- Available Quality Badges -->
+            <div class="flex items-center gap-2 text-xs font-mono text-gray-300 my-1">
+                <span class="italic text-sm not-italic mr-1 text-gray-400">Available in:</span>
+                <span
+                    class="border border-gray-600 bg-black/30 px-2 py-1 rounded hover:bg-black/50 cursor-pointer transition">720p.BluRay</span>
+                <span
+                    class="border border-gray-600 bg-black/30 px-2 py-1 rounded hover:bg-black/50 cursor-pointer transition">1080p.BluRay</span>
+            </div>
+
+            <!-- Ratings and Metrics Section -->
+            <div class="flex flex-col gap-3 border-t border-gray-800 pt-4 max-w-xs">
+                <!-- Likes -->
+                <div class="flex items-center gap-4">
+                    <span class="text-[#59a339] text-xl">💚</span>
+                    <span id="movie_likes" class="text-xl font-bold text-white">6</span>
+                </div>
+
+
+                <!-- IMDb Rating -->
+                <div class="flex items-center gap-4 text-xs text-gray-400">
+                    <span
+                        class="bg-yellow-500 text-black font-black px-1 py-0.5 rounded text-[10px] tracking-tighter">IMDb</span>
+                    <div class="flex items-center gap-2">
+                        <span id="movie_rating" class="text-base font-bold text-white">6.2<span
+                                class="text-xs font-normal text-gray-500">/10</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Similar Movies  -->
+        <div class="w-full md:w-48 shrink-0 flex flex-col gap-3">
+            <h3 class="text-sm font-semibold tracking-wide text-white">Similar Movies</h3>
+            <div class="grid grid-cols-2 gap-2">
+                <div
+                    class="border-2 border-white rounded overflow-hidden hidden-xs hidden-sm aspect-[0.666] hover:scale-105 transition duration-200 cursor-pointer shadow-md">
+                    <img src="" id="suggestion1" alt="Similar Movie" class="w-full h-full object-cover">
+                </div>
+                <div
+                    class="border-2 border-white rounded overflow-hidden hidden-xs hidden-sm aspect-[0.666] hover:scale-105 transition duration-200 cursor-pointer shadow-md">
+                    <img id="suggestion2" src="" alt="Similar Movie" class="w-full h-full object-cover">
+                </div>
+                <div
+                    class="border-2 border-white rounded overflow-hidden hidden-xs hidden-sm aspect-[0.666] hover:scale-105 transition duration-200 cursor-pointer shadow-md">
+                    <img id="suggestion3" src="" alt="Similar Movie" class="w-full h-full object-cover">
+                </div>
+                <div
+                    class="border-2 border-white rounded overflow-hidden  hidden-xs hidden-sm aspect-[0.666] hover:scale-105 transition duration-200 cursor-pointer shadow-md">
+                    <img id="suggestion4" src="" alt="Similar Movie" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Related videos and images -->
+    <div class="w-full bg-[#121212] px-6 py-8 font-sans text-white">
+        <div class="mx-auto flex max-w-6xl flex-col gap-8">
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div id="movie_trailer"
+                    class="relative flex aspect-video w-full items-center justify-center rounded bg-transparent bg-cover bg-center transition hover:opacity-90 cursor-pointer group">
+                    <div
+                        class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-white bg-black/40 transition group-hover:scale-110">
+                        <svg class="ml-1 h-8 w-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z" />
+                        </svg>
+                    </div>
+                    <span
+                        class="absolute bottom-3 left-1/2 -translate-x-1/2 text-sm font-semibold tracking-wide drop-shadow-md text-white">
+                        Trailer</span>
+                </div>
+
+                <div
+                    class="aspect-video w-full rounded bg-zinc-800 bg-cover bg-center transition hover:opacity-90 cursor-pointer">
+                    <img id="trailer_img1" src="" alt="movie_img" class="h-full w-full object-cover rounded">
+                </div>
+
+                <div
+                    class="aspect-video w-full rounded bg-zinc-800 bg-cover bg-center transition hover:opacity-90 cursor-pointer">
+                    <img id="trailer_img2" src="" alt="movie_img" class="h-full w-full object-cover rounded">
+                </div>
+            </div>
+
+            <!-- Content Split Row -->
+            <div class="flex flex-col gap-12 md:flex-row mt-4">
+
+                <!-- Left Column: Dynamic Plot Summary Layout block -->
+                <div class="flex flex-col gap-3 md:w-2/3">
+                    <h1 class="text-2xl font-bold text-white">Plot summary</h1>
+                    <p id="movie_summary" class="text-base leading-relaxed text-gray-300">
+                        Wayland Jackson, a widower with a young daughter, moves to a small, impoverished mountain
+                        village in North Carolina, circa 1934. They are taken in by Collie Wright, a single mother with
+                        an illegitimate baby, and she and Wayland soon fall in love. Trouble starts when the identity of
+                        her baby's father is revealed.
+                    </p>
+                </div>
+
+                <!-- Right Column: Cast and Production metrics alignment panel -->
+                <div class="flex flex-col gap-8 md:w-1/3">
+
+                    <!-- Director Data Row Wrapper -->
+                    <!-- <div>
+                        <h2 class="mb-3 text-xl font-bold tracking-wide text-white">Director</h2>
+                        <div class="flex items-center gap-3 border-b border-zinc-800 py-2">
+                             Profile avatar template unit -->
+                    <!-- <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-700">
+                                <svg class="h-6 w-6 text-zinc-400" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5-4-8-4z" />
+                                </svg>
+                            </div>
+                            <span id="director" class="cursor-pointer text-sm text-zinc-300 hover:underline">Ted Kotcheff</span>
+                        </div>
+                    </div>  -->
+
+                    <!-- Top Cast Content List Array -->
+                    <div>
+                        <h2 class="mb-3 text-xl font-bold tracking-wide text-white">Top cast</h2>
+                        <div id="cast_list" class="flex flex-col">
+
+                            <!-- Cast Num 1 -->
+                          
+                            
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
     <script src="js/detail.js"></script>
 </body>
+
 </html>
